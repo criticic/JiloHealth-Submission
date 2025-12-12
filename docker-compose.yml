@@ -1,0 +1,228 @@
+# JiloAI Backend Services - Docker Compose Configuration
+# =====================================================
+# This file orchestrates all the ML microservices for health screening
+#
+# Usage:
+#   docker compose up -d              # Start all services
+#   docker compose up -d --build      # Build and start all services
+#   docker compose down               # Stop all services
+#   docker compose logs -f <service>  # View logs for a specific service
+#
+# GPU Support:
+#   Requires NVIDIA Container Toolkit for GPU acceleration
+#   Install: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html
+
+version: '3.8'
+
+services:
+  # ====================
+  # SEGMENTATION SERVICES
+  # ====================
+  
+  tongue-segmentation:
+    build:
+      context: ./backend/Tounge-Segmentation
+      dockerfile: Dockerfile
+    container_name: jilo-tongue-segmentation
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./models/tongue-segmentation:/app/weights:ro
+    environment:
+      - MODEL_PATH=/app/weights/best.pt
+      - CONF_THRESHOLD=0.25
+      - IOU_THRESHOLD=0.7
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  palm-segmentation:
+    build:
+      context: ./backend/Palm-Segmentation
+      dockerfile: Dockerfile
+    container_name: jilo-palm-segmentation
+    ports:
+      - "8005:8005"
+    volumes:
+      - ./models/palm-segmentation:/app/weights:ro
+    environment:
+      - MODEL_PATH=/app/weights/best.pt
+      - CONF_THRESHOLD=0.25
+      - IOU_THRESHOLD=0.7
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  eye-segmentation:
+    build:
+      context: ./backend/Eye-Segmentation
+      dockerfile: Dockerfile
+    container_name: jilo-eye-segmentation
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./models/eye-segmentation:/app/weights:ro
+    environment:
+      - MODEL_PATH=/app/weights/best.pt
+      - CONF_THRESHOLD=0.25
+      - IOU_THRESHOLD=0.7
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # ====================
+  # DISEASE DETECTION SERVICES
+  # ====================
+
+  diabetes-detection:
+    build:
+      context: ./backend/Tounge-Detection
+      dockerfile: Dockerfile
+    container_name: jilo-diabetes-detection
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models/diabetes-detection:/app/models:ro
+    environment:
+      - MODEL_PATH=/app/models/best_model.pth
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  anemia-detection:
+    build:
+      context: ./backend/Anemia_Detection
+      dockerfile: Dockerfile
+    container_name: jilo-anemia-detection
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./models/anemia-detection:/app/models:ro
+    environment:
+      - MODEL_PATH=/app/models/best_model.pth
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  palm-anemia-detection:
+    build:
+      context: ./backend/Palm-Anemia_Detection
+      dockerfile: Dockerfile
+    container_name: jilo-palm-anemia-detection
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./models/palm-anemia-detection:/app/models:ro
+    environment:
+      - MODEL_PATH=/app/models/best_model.pth
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  jaundice-detection:
+    build:
+      context: ./backend/Jaundice-Bilirubin-Prediction
+      dockerfile: Dockerfile
+    container_name: jilo-jaundice-detection
+    ports:
+      - "8006:8006"
+    volumes:
+      - ./models/jaundice-detection:/app/models:ro
+    environment:
+      - MODEL_PATH=/app/models/best_model.pth
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+# ====================
+# NETWORK CONFIGURATION
+# ====================
+networks:
+  default:
+    name: jilo-network
+    driver: bridge
+
+# ====================
+# VOLUMES FOR MODEL PERSISTENCE
+# ====================
+volumes:
+  model-data:
+    driver: local
+

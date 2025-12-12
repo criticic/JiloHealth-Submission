@@ -1,0 +1,11 @@
+{
+  "prediction": 1,
+  "class_name": "Diabetic",
+  "confidence": 99.82424974441528,
+  "probabilities": {
+    "Non-Diabetic": 0.17574932426214218,
+    "Diabetic": 99.82424974441528
+  },
+  "filename": "r_d_(173).jpg",
+  "image_size": "382x278"
+}

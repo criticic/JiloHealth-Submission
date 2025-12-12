@@ -1,0 +1,23 @@
+# Tongue Segmentation Requirements
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0  # YOLOv8 for segmentation
+
+# Image Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# Utilities
+PyYAML>=6.0
+tqdm>=4.65.0
+matplotlib>=3.7.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# Optional: For GPU acceleration
+# Install PyTorch with CUDA separately:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+

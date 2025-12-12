@@ -1,0 +1,93 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+.cursor
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter
+.ipynb_checkpoints
+
+# Flutter/Dart
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# iOS/macOS
+ios/Pods/
+macos/Pods/
+*.xcworkspace
+*.xcodeproj
+
+# Android
+android/.gradle/
+android/app/build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Testing
+coverage/
+.coverage
+htmlcov/
+
+# Documentation
+docs/_build/
+
+# Model weights (mount as volumes instead)
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pkl
+weights/
+models/
+artifacts/
+runs/
+
+# Data
+data/
+datasets/
+*.csv
+*.json
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large files
+*.tar.gz
+*.zip
+*.rar
+
